@@ -1,0 +1,173 @@
+// Node type definitions for the workflow builder
+import {
+  Webhook,
+  Clock,
+  Database,
+  Zap,
+  Filter,
+  Sparkles,
+  CheckCircle2,
+  Code2,
+  GitBranch,
+  Mail,
+  Send,
+  MessageSquare,
+  FileUp,
+  CloudUpload,
+} from 'lucide-react';
+
+export const nodeTypes = [
+  // Trigger Nodes
+  {
+    type: 'trigger',
+    category: 'webhook',
+    id: 'webhook-trigger',
+    label: 'Webhook',
+    description: 'Trigger workflow via HTTP webhook',
+    icon: Webhook,
+    color: '#8b5cf6',
+    config: { method: 'POST', path: '/webhook' },
+  },
+  {
+    type: 'trigger',
+    category: 'schedule',
+    id: 'schedule-trigger',
+    label: 'Schedule',
+    description: 'Trigger workflow on a schedule',
+    icon: Clock,
+    color: '#06b6d4',
+    config: { cron: '0 0 * * *' },
+  },
+  {
+    type: 'trigger',
+    category: 'api',
+    id: 'api-trigger',
+    label: 'API Trigger',
+    description: 'Trigger via API endpoint',
+    icon: Zap,
+    color: '#f59e0b',
+    config: { endpoint: '/api/trigger' },
+  },
+  {
+    type: 'trigger',
+    category: 'database',
+    id: 'database-trigger',
+    label: 'Database Trigger',
+    description: 'Trigger on database changes',
+    icon: Database,
+    color: '#10b981',
+    config: { table: '', event: 'insert' },
+  },
+  
+  // Processing Nodes
+  {
+    type: 'processing',
+    category: 'transform',
+    id: 'transform-json',
+    label: 'Transform JSON',
+    description: 'Transform and map JSON data',
+    icon: Code2,
+    color: '#3b82f6',
+    config: { mapping: {} },
+  },
+  {
+    type: 'processing',
+    category: 'ai',
+    id: 'ai-processor',
+    label: 'AI Processor',
+    description: 'Process data with AI models',
+    icon: Sparkles,
+    color: '#ec4899',
+    config: { model: 'gpt-4', prompt: '' },
+  },
+  {
+    type: 'processing',
+    category: 'validation',
+    id: 'validate-data',
+    label: 'Validate',
+    description: 'Validate data structure',
+    icon: CheckCircle2,
+    color: '#14b8a6',
+    config: { schema: {} },
+  },
+  {
+    type: 'processing',
+    category: 'formatter',
+    id: 'format-data',
+    label: 'Formatter',
+    description: 'Format and clean data',
+    icon: Filter,
+    color: '#a855f7',
+    config: { format: 'json' },
+  },
+  {
+    type: 'processing',
+    category: 'router',
+    id: 'conditional-router',
+    label: 'Conditional Router',
+    description: 'Route based on conditions',
+    icon: GitBranch,
+    color: '#f97316',
+    config: { conditions: [] },
+  },
+  
+  // Action Nodes
+  {
+    type: 'action',
+    category: 'email',
+    id: 'send-email',
+    label: 'Send Email',
+    description: 'Send email notification',
+    icon: Mail,
+    color: '#ef4444',
+    config: { to: '', subject: '', body: '' },
+  },
+  {
+    type: 'action',
+    category: 'http',
+    id: 'http-request',
+    label: 'HTTP Request',
+    description: 'Make HTTP API request',
+    icon: Send,
+    color: '#06b6d4',
+    config: { url: '', method: 'GET', headers: {} },
+  },
+  {
+    type: 'action',
+    category: 'slack',
+    id: 'slack-notification',
+    label: 'Slack Message',
+    description: 'Send Slack notification',
+    icon: MessageSquare,
+    color: '#8b5cf6',
+    config: { channel: '', message: '' },
+  },
+  {
+    type: 'action',
+    category: 'database',
+    id: 'database-insert',
+    label: 'Database Insert',
+    description: 'Insert data into database',
+    icon: Database,
+    color: '#10b981',
+    config: { table: '', data: {} },
+  },
+  {
+    type: 'action',
+    category: 'file',
+    id: 'file-upload',
+    label: 'Upload File',
+    description: 'Upload file to storage',
+    icon: FileUp,
+    color: '#f59e0b',
+    config: { bucket: '', path: '' },
+  },
+];
+
+export const getNodeTypeById = (id) => {
+  return nodeTypes.find((node) => node.id === id);
+};
+
+export const getNodeTypesByCategory = (type) => {
+  return nodeTypes.filter((node) => node.type === type);
+};
